@@ -21,6 +21,55 @@ Saved recipes, notes, ratings, shopping items, plans, and theme preference are s
 npm install
 npm run dev
 ```
+## Tech Stack
+
+Frontend: React.js
+
+Build Tool: Vite
+
+Language: JavaScript
+
+Styling: CSS
+
+API: TheMealDB
+
+Version Control: Git & GitHub
+
+## Getting Started
+
+Follow these steps to run the project locally.
+
+Prerequisites
+
+Node.js
+
+npm
+
+Git
+
+Installation
+
+Clone the repository:
+
+git clone https://github.com/TanzilaFatima07/Recipe-Finder.git
+
+Navigate to the project directory:
+
+cd Recipe-Finder
+
+Install dependencies:
+
+npm install
+
+Start the development server:
+
+npm run dev
+
+Open the local URL displayed in your terminal.
+
+## Data Storage
+
+Saved recipes, cooking notes, ratings, shopping items, meal plans, and theme preferences are stored locally in the browser.
 
 ## Validate
 
@@ -28,3 +77,8 @@ npm run dev
 npm run lint
 npm run build
 ```
+## Author
+
+Tanzila Fatima
+
+GitHub: @TanzilaFatima07
