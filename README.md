@@ -1,26 +1,31 @@
 # Recipe Finder
 
-A responsive recipe discovery app powered by [TheMealDB](https://www.themealdb.com/). Browse recipes, search by dish or ingredients, and keep your cooking organized.
+A responsive recipe discovery app powered by [TheMealDB](https://www.themealdb.com/). Search by recipe name or ingredients, explore categories including Indian recipes, and organize what you want to cook.
 
 ## Features
 
 - Search recipes by name or by multiple ingredients
-- Browse recipe categories and save favorites
-- Keep personal cooking notes and star ratings on each recipe
+- Browse the recipe catalog by category or Indian cuisine
+- Save favorite recipes
+- Add personal cooking notes and star ratings
 - Plan breakfast, lunch, and dinner for the week
 - Build a shopping list from recipe ingredients
-- Review saved recipes, meal plans, and ratings in the personal dashboard
+- Review saved recipes, meal plans, and ratings in a dashboard
 - Switch between pastel light and dark themes
-- Print a clean recipe sheet
+- View and print recipe details
 
-Saved recipes, notes, ratings, shopping items, plans, and theme preference are stored in this browser.
+Recipes are loaded from TheMealDB and require an internet connection. Saved recipes, notes, ratings, shopping items, plans, and theme preference are stored in the current browser.
 
 ## Run locally
+
+Install [Node.js](https://nodejs.org/) if it isn't already installed. Then, from the project folder, run:
 
 ```sh
 npm install
 npm run dev
 ```
+
+Open the local address printed in the terminal.
 
 ## Validate
 
