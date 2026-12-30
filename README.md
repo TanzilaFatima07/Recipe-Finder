@@ -2,6 +2,12 @@
 
 A responsive recipe discovery app powered by [TheMealDB](https://www.themealdb.com/). Search by recipe name or ingredients, explore categories including Indian recipes, and organize what you want to cook.
 
+## 🌐 Live Demo
+
+Check out the live application:
+
+https://recipe-finder-tanz.vercel.app/
+
 ## Features
 
 - Search recipes by name or by multiple ingredients
