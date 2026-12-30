@@ -32,7 +32,17 @@ function readSavedValue(key, fallback) {
 }
 
 function App() {
-  const { recipes, loading, categories, searchRecipes, searchByIngredients } = useRecipes();
+  const {
+    recipes,
+    catalog,
+    loading,
+    catalogLoading,
+    catalogError,
+    categories,
+    searchRecipes,
+    searchByIngredients,
+    retryCatalog
+  } = useRecipes();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [activeTab, setActiveTab] = useState("recipes");
   const [shoppingList, setShoppingList] = useState(() => readSavedValue("shoppingList", []));
@@ -52,8 +62,8 @@ function App() {
       : recipes.filter((recipe) => recipe.strCategory === selectedCategory);
   const displayedRecipes = activeTab === "bookmarks" ? bookmarks : filteredRecipes;
   const allRecipes = useMemo(
-    () => [...new Map([...recipes, ...bookmarks].map((recipe) => [recipe.idMeal, recipe])).values()],
-    [recipes, bookmarks]
+    () => [...new Map([...catalog, ...bookmarks].map((recipe) => [recipe.idMeal, recipe])).values()],
+    [catalog, bookmarks]
   );
   const featuredRecipe = bookmarks[0] || recipes[0];
 
@@ -262,6 +272,9 @@ function App() {
         <MealPlanner
           recipes={allRecipes}
           plan={mealPlan}
+          loading={catalogLoading}
+          error={catalogError}
+          onRetry={retryCatalog}
           onSetMeal={handleSetMeal}
           onRemoveMeal={(slot) => setMealPlan((previous) => {
             const nextPlan = { ...previous };

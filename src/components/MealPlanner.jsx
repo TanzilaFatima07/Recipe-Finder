@@ -1,7 +1,72 @@
+import { useState } from "react";
+
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const MEALS = ["Breakfast", "Lunch", "Dinner"];
 
-function MealPlanner({ recipes, plan, onSetMeal, onRemoveMeal, onViewRecipe }) {
+function RecipePicker({ recipes, disabled, day, meal, onSelect }) {
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const matches = recipes.filter((recipe) =>
+    recipe.strMeal.toLowerCase().includes(query.trim().toLowerCase())
+  );
+  const options = matches.slice(0, 8);
+
+  return (
+    <div className="planner-picker">
+      <input
+        type="search"
+        value={query}
+        placeholder={disabled ? "Loading recipes…" : "Choose or search recipes"}
+        aria-label={`Choose ${meal.toLowerCase()} for ${day}`}
+        aria-expanded={open && !disabled}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          setOpen(true);
+        }}
+        disabled={disabled}
+      />
+      {open && !disabled && (
+        <div className="planner-options" role="listbox">
+          {options.map((recipe) => (
+            <button
+              type="button"
+              role="option"
+              aria-selected="false"
+              key={recipe.idMeal}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => {
+                onSelect(recipe);
+                setQuery("");
+                setOpen(false);
+              }}
+            >
+              {recipe.strMeal}
+            </button>
+          ))}
+          {matches.length === 0 && (
+            <p>No recipes match that search.</p>
+          )}
+          {matches.length > options.length && (
+            <p>Type more to narrow down the {matches.length} matches.</p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MealPlanner({
+  recipes,
+  plan,
+  loading,
+  error,
+  onRetry,
+  onSetMeal,
+  onRemoveMeal,
+  onViewRecipe
+}) {
   const availableRecipes = [...new Map(
     recipes.map((recipe) => [recipe.idMeal, recipe])
   ).values()];
@@ -13,6 +78,15 @@ function MealPlanner({ recipes, plan, onSetMeal, onRemoveMeal, onViewRecipe }) {
         <h2>Your weekly meal plan</h2>
         <p>Pick a recipe for each moment, and make the week feel effortless.</p>
       </div>
+      {loading && availableRecipes.length === 0 && (
+        <p className="planner-hint" role="status">Loading recipe choices…</p>
+      )}
+      {error && (
+        <div className="planner-error" role="alert">
+          <span>{error}</span>
+          <button onClick={onRetry}>Retry</button>
+        </div>
+      )}
       <div className="planner-grid">
         {DAYS.map((day) => (
           <article className="planner-day" key={day}>
@@ -40,23 +114,13 @@ function MealPlanner({ recipes, plan, onSetMeal, onRemoveMeal, onViewRecipe }) {
                       </button>
                     </div>
                   ) : (
-                    <select
-                      aria-label={`Choose ${meal.toLowerCase()} for ${day}`}
-                      value=""
-                      onChange={(event) => {
-                        const recipe = availableRecipes.find(
-                          (item) => item.idMeal === event.target.value
-                        );
-                        if (recipe) onSetMeal(slotKey, recipe);
-                      }}
-                    >
-                      <option value="">+ Add a recipe</option>
-                      {availableRecipes.map((recipe) => (
-                        <option key={recipe.idMeal} value={recipe.idMeal}>
-                          {recipe.strMeal}
-                        </option>
-                      ))}
-                    </select>
+                    <RecipePicker
+                      recipes={availableRecipes}
+                      disabled={loading && availableRecipes.length === 0}
+                      day={day}
+                      meal={meal}
+                      onSelect={(recipe) => onSetMeal(slotKey, recipe)}
+                    />
                   )}
                 </div>
               );
@@ -64,8 +128,8 @@ function MealPlanner({ recipes, plan, onSetMeal, onRemoveMeal, onViewRecipe }) {
           </article>
         ))}
       </div>
-      {availableRecipes.length === 0 && (
-        <p className="planner-hint">Search or save a few recipes first to add them to your plan.</p>
+      {!loading && !error && availableRecipes.length === 0 && (
+        <p className="planner-hint">No recipes are available yet. Try Discover and reload the catalog.</p>
       )}
     </section>
   );

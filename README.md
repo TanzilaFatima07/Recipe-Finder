@@ -16,6 +16,27 @@ A responsive recipe discovery app powered by [TheMealDB](https://www.themealdb.c
 
 Recipes are loaded from TheMealDB and require an internet connection. Saved recipes, notes, ratings, shopping items, plans, and theme preference are stored in the current browser.
 
+## 📸 Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Recipe Details
+![Recipe Details](screenshots/recipes.png)
+
+### Meal Planner
+![Meal Planner](screenshots/planner.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Rating
+![Rating](screenshots/rating.png)
+
+### Ingredients
+![Ingredients](screenshots/ingredientlist.png)
+
+
 ## Run locally
 
 Install [Node.js](https://nodejs.org/) if it isn't already installed. Then, from the project folder, run:

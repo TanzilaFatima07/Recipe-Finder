@@ -14,7 +14,10 @@ function useRecipes() {
   const [recipes, setRecipes] = useState([]);
   const [catalog, setCatalog] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState("");
   const [categories, setCategories] = useState([]);
+  const [catalogAttempt, setCatalogAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -23,6 +26,8 @@ function useRecipes() {
     const fetchCatalog = async () => {
       try {
         setLoading(true);
+        setCatalogLoading(true);
+        setCatalogError("");
         const [categoryData, indianData] = await Promise.all([
           fetchMeals("/categories.php", controller.signal),
           fetchMeals("/filter.php?a=India", controller.signal)
@@ -75,9 +80,13 @@ function useRecipes() {
           setCategories([]);
           setCatalog([]);
           setRecipes([]);
+          setCatalogError("The recipe catalog could not be loaded. Check your connection and try again.");
         }
       } finally {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+          setCatalogLoading(false);
+        }
       }
     };
 
@@ -86,7 +95,7 @@ function useRecipes() {
       active = false;
       controller.abort();
     };
-  }, []);
+  }, [catalogAttempt]);
 
   const searchRecipes = async (query) => {
     if (!query) {
@@ -143,10 +152,14 @@ function useRecipes() {
 
   return {
     recipes,
+    catalog,
     loading,
+    catalogLoading,
+    catalogError,
     categories,
     searchRecipes,
-    searchByIngredients
+    searchByIngredients,
+    retryCatalog: () => setCatalogAttempt((attempt) => attempt + 1)
   };
 }
 
